@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Servers</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a class="active" href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div>
+      <h1>Servers</h1>
+      <p>Monitor and manage all data center servers</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="addBtn"><i data-icon="plus"></i>Add Server</button>
+      <button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button>
+      <button class="btn" id="exportBtn"><i data-icon="download"></i>Export</button>
+    </div>
+  </div>
+
+  <section class="row server-cards">
+    <div class="card stat"><i data-icon="server"></i><div><span>Total Servers</span><strong id="total">0</strong></div><canvas id="spark1"></canvas></div>
+    <div class="card stat"><i data-icon="check" class="resolved"></i><div><span>Online</span><strong id="online">0</strong></div><canvas id="spark2"></canvas></div>
+    <div class="card stat"><i data-icon="alert" class="critical"></i><div><span>Offline</span><strong id="offline">0</strong></div><canvas id="spark3"></canvas></div>
+    <div class="card stat"><i data-icon="wrench" class="warning"></i><div><span>Warning / Critical</span><strong id="attention">0</strong></div><canvas id="spark4"></canvas></div>
+  </section>
+
+  <div class="toolbar">
+    <select id="statusFilter"><option value="">All Status</option><option>Online</option><option>Warning</option><option>Critical</option><option>Offline</option></select>
+    <select id="rackFilter"><option value="">All Racks</option></select>
+    <select id="osFilter"><option value="">All OS</option></select>
+    <select id="locationFilter"><option value="">All Locations</option></select>
+    <div class="search small"><i data-icon="search"></i><input id="searchBox" placeholder="Search server..."></div>
+    <div class="filters"><button class="selected" id="tableBtn">Table</button><button id="gridBtn">Grid</button></div>
+  </div>
+
+  <section class="servers-area">
+    <div>
+      <div class="card list">
+        <table id="table">
+          <thead><tr>
+            <th><input type="checkbox" id="checkAll"></th>
+            <th>Server Name</th><th>IP Address</th><th>Rack</th><th>Status</th><th>CPU</th>
+            <th>Memory</th><th>Storage</th><th>Uptime</th><th>Temperature</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="grid" class="grid" hidden></div>
+      </div>
+      <div class="card pager">
+        <span id="showing"></span>
+        <div id="pages"></div>
+        <label>Rows: <select id="pageSize"><option>10</option><option>20</option><option>50</option></select></label>
+      </div>
+    </div>
+
+    <aside class="card detail" id="detail">
+      <div class="title"><h3><span class="dot" id="dDot"></span><span id="dName"></span></h3><span class="badge" id="dStatus"></span></div>
+      <div class="tabs"><b>Overview</b><span>Performance</span><span>Logs</span><span>Details</span></div>
+      <table class="info-table" id="dInfo"></table>
+      <div class="gauges">
+        <div class="ring mini" id="gCpu"><div><span>CPU</span><strong></strong></div></div>
+        <div class="ring mini" id="gMemory"><div><span>Memory</span><strong></strong></div></div>
+        <div class="ring mini" id="gStorage"><div><span>Storage</span><strong></strong></div></div>
+      </div>
+      <p>CPU Usage (Live)</p>
+      <div class="cpu-chart"><canvas id="cpuChart"></canvas></div>
+    </aside>
+  </section>
+</main>
+
+<script src="js/chart.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/livedata.js"></script>
+<script src="js/settingsdata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/common.js"></script>
+<script src="js/servers.js"></script>
+</body>
+</html>

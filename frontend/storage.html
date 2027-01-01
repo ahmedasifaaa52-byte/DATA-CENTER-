@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Storage</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a class="active" href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div>
+      <h1>Storage</h1>
+      <p>Monitor storage infrastructure</p>
+    </div>
+    <div class="actions"><button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button></div>
+  </div>
+
+  <section class="row storage-cards">
+    <div class="card stat"><i data-icon="storage"></i><div><span>Total Storage</span><strong id="sTotal">0 TB</strong></div></div>
+    <div class="card stat"><i data-icon="chart" class="warning"></i><div><span>Used</span><strong id="sUsed">0 TB</strong></div></div>
+    <div class="card stat"><i data-icon="check" class="resolved"></i><div><span>Free</span><strong id="sFree">0 TB</strong></div></div>
+  </section>
+
+  <section class="storage-area">
+    <div class="card">
+      <div class="title"><h3><i data-icon="chart"></i>Storage Usage</h3></div>
+      <div class="usage-chart"><canvas id="usage"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="title"><h3><i data-icon="storage"></i>Volumes</h3></div>
+      <div id="volumeList"></div>
+    </div>
+  </section>
+  <p class="note">Volume add ya change karne ke liye C program mein option 11 ya 12 use karo, phir Refresh dabao.</p>
+</main>
+
+<script src="js/chart.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/livedata.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/storagedata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/storage.js"></script>
+</body>
+</html>

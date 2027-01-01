@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Power</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a class="active" href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div>
+      <h1>Power &amp; Energy</h1>
+      <p>Track power consumption and efficiency</p>
+    </div>
+    <div class="actions"><button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button></div>
+  </div>
+
+  <section class="row cards power-cards">
+    <div class="card stat"><i data-icon="bolt"></i><div><span>Total Power</span><strong id="pTotal">0</strong></div></div>
+    <div class="card stat"><i data-icon="chart" class="resolved"></i><div><span>Energy / Day</span><strong id="pEnergy">0</strong></div></div>
+    <div class="card stat"><i data-icon="file" class="warning"></i><div><span>Bill / Day</span><strong id="pBill">0</strong></div></div>
+    <div class="card stat"><i data-icon="globe" class="resolved"></i><div><span>CO&#8322; / Day</span><strong id="pCo2">0</strong></div></div>
+  </section>
+
+  <section class="power-area">
+    <div class="card">
+      <div class="title"><h3><i data-icon="chart"></i>Power Trend</h3><span class="badge" id="limitBadge"></span></div>
+      <div class="trend-chart"><canvas id="trend"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="title"><h3><i data-icon="bolt"></i>Energy Distribution</h3></div>
+      <div class="ring" id="shareRing"><div><strong id="itShare">0%</strong><span>IT Load</span></div></div>
+      <div class="line"><span><span class="dot blue"></span>IT Load</span><b id="pIt"></b></div>
+      <div class="line"><span><span class="dot purple"></span>Cooling</span><b id="pCooling"></b></div>
+      <div class="line"><span><span class="dot gray"></span>Others</span><b id="pOthers"></b></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="title"><h3><i data-icon="server"></i>Power by Server</h3></div>
+    <div id="serverList"></div>
+  </div>
+  <p class="note">Ye andaze hain, asli meter reading nahi. Limit aur rate C program mein option 14 se badlo.</p>
+</main>
+
+<script src="js/chart.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/livedata.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/powerdata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/power.js"></script>
+</body>
+</html>

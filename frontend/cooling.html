@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Cooling</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a class="active" href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div>
+      <h1>Cooling</h1>
+      <p>Monitor cooling systems (simulation)</p>
+    </div>
+    <div class="actions"><button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button></div>
+  </div>
+
+  <section class="row cards power-cards">
+    <div class="card stat"><i data-icon="snow"></i><div><span>Cooling Load</span><strong id="cLoad"></strong></div></div>
+    <div class="card stat"><i data-icon="temp" class="resolved"></i><div><span>Inlet Temp</span><strong id="cInlet"></strong></div></div>
+    <div class="card stat"><i data-icon="temp" class="warning"></i><div><span>Outlet Temp</span><strong id="cOutlet"></strong></div></div>
+    <div class="card stat"><i data-icon="fan"></i><div><span>Chillers</span><strong id="cChillers"></strong></div></div>
+  </section>
+
+  <section class="cool-area">
+    <div class="card">
+      <div class="title"><h3><i data-icon="alert"></i>What-If Simulator: chiller kharab ho jaye to?</h3></div>
+      <div class="filters scenario" id="scenarios"></div>
+      <div class="countdown" id="countdown"></div>
+      <p id="simText"></p>
+      <div id="plan"></div>
+    </div>
+    <div class="card">
+      <div class="title"><h3><i data-icon="fan"></i>Cooling Units</h3></div>
+      <div id="units"></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="title"><h3><i data-icon="temp"></i>Server Heat Map</h3>
+      <span><span class="dot green"></span>Thanda &nbsp; <span class="dot orange"></span>Garam &nbsp; <span class="dot red"></span>Bohat garam</span>
+    </div>
+    <div class="heat" id="heat"></div>
+  </div>
+  <p class="note">Chiller on/off C program mein option 16 se karo. Ye values andaze hain, asli sensor reading nahi.</p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/settingsdata.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/coolingdata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/cooling.js"></script>
+</body>
+</html>

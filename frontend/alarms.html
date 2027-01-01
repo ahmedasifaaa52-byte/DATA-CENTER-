@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Alarms</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a class="active" href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div>
+      <h1>Alarms</h1>
+      <p>Servers aur network ke masle, C program ki taraf se</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button>
+      <button class="btn" id="exportBtn"><i data-icon="download"></i>Export</button>
+    </div>
+  </div>
+
+  <section class="row cards alarm-cards">
+    <div class="card stat"><i data-icon="bell"></i><div><span>Total Alarms</span><strong id="aTotal">0</strong></div></div>
+    <div class="card stat"><i data-icon="alert" class="critical"></i><div><span>Critical</span><strong id="aCritical">0</strong></div></div>
+    <div class="card stat"><i data-icon="alert" class="warning"></i><div><span>Warning</span><strong id="aWarning">0</strong></div></div>
+    <div class="card stat"><i data-icon="check" class="resolved"></i><div><span>Acknowledged</span><strong id="aSeen">0</strong></div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" id="tabs"><button class="selected">All</button><button>Critical</button><button>Warning</button></div>
+    <div class="search small"><i data-icon="search"></i><input id="searchBox" placeholder="Search alarm..."></div>
+  </div>
+
+  <div class="card">
+    <table class="alarm-table">
+      <thead><tr><th>Level</th><th>Device</th><th>Masla</th><th>Smart Mashwara</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="note">Alarm ko acknowledge karne ke liye C program mein option 9 use karo, phir Refresh dabao.</p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/alarms.js"></script>
+</body>
+</html>

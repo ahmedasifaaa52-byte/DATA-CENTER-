@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Maintenance</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a class="active" href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="file"></i>Event Logs</a>
+    <a href="#"><i data-icon="plus"></i>System Health</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main>
+  <div class="heading">
+    <div><h1>Maintenance</h1><p>Kis cheez ki service kab karni hai</p></div>
+    <div class="actions"><button class="btn" id="refreshBtn"><i data-icon="refresh"></i>Refresh</button></div>
+  </div>
+  <section class="row cards power-cards">
+    <div class="card stat"><i data-icon="wrench"></i><div><span>Scheduled</span><strong id="m1">0</strong></div></div>
+    <div class="card stat"><i data-icon="gear" class="warning"></i><div><span>In Progress</span><strong id="m2">0</strong></div></div>
+    <div class="card stat"><i data-icon="alert" class="critical"></i><div><span>Overdue</span><strong id="m3">0</strong></div></div>
+    <div class="card stat"><i data-icon="check" class="resolved"></i><div><span>Done</span><strong id="m4">0</strong></div></div>
+  </section>
+  <div class="card">
+    <table class="alarm-table">
+      <thead><tr><th>Device</th><th>Kaam</th><th>Date</th><th>Technician</th><th>Status</th><th>Maintenance Mode</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="note">Task C program mein option 21 se add karo aur option 22 se status badlo. In Progress wale device ke alarm band rehte hain.</p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/maintenancedata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/maintenance.js"></script>
+</body>
+</html>

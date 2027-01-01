@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudGuard - Network</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Left Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <i data-icon="logo"></i>
+    <div><b>CloudGuard</b><small>Data Center Monitoring</small></div>
+  </div>
+
+  <nav>
+    <a href="dashboard.html"><i data-icon="home"></i>Dashboard</a>
+    <a href="servers.html"><i data-icon="server"></i>Servers</a>
+    <a class="active" href="network.html"><i data-icon="globe"></i>Network</a>
+    <a href="storage.html"><i data-icon="storage"></i>Storage</a>
+    <a href="power.html"><i data-icon="bolt"></i>Power &amp; Energy</a>
+    <a href="cooling.html"><i data-icon="fan"></i>Cooling</a>
+    <a href="alarms.html"><i data-icon="alert"></i>Alarms<span class="count" id="alarmCount">0</span></a>
+    <a href="reports.html"><i data-icon="file"></i>Reports</a>
+    <a href="maintenance.html"><i data-icon="wrench"></i>Maintenance</a>
+    <a href="settings.html"><i data-icon="gear"></i>Settings</a>
+  </nav>
+
+  <div class="quick">
+    <p>Quick Access</p>
+    <a href="#"><i data-icon="globe"></i>Network Map</a>
+    <a href="#"><i data-icon="bolt"></i>Ping Tool</a>
+    <a href="#"><i data-icon="swap"></i>Traceroute</a>
+    <a href="#"><i data-icon="chart"></i>Bandwidth Monitor</a>
+  </div>
+
+  <div class="system-box">
+    <b><span class="dot green"></span><span id="systemText">All Systems Online</span></b>
+    <small>Last Updated</small>
+    <small id="updated"></small>
+  </div>
+</aside>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="search"><i data-icon="search"></i><input placeholder="Search anything...   (Ctrl + K)"></div>
+  <div class="bell"><i data-icon="bell"></i><span class="count" id="bellCount">0</span></div>
+  <div class="avatar">AA</div>
+  <div class="user"><b>Ahmed Asif</b><small>Administrator</small></div>
+  <span class="arrow"><i data-icon="down"></i></span>
+</header>
+
+<!-- ===== Main Area ===== -->
+<main class="net">
+  <div class="heading">
+    <div>
+      <h1>Network Monitoring</h1>
+      <p>Real-time network performance and topology</p>
+    </div>
+    <div class="filters">
+      <button>1h</button><button>6h</button><button class="selected">24h</button>
+      <button>7d</button><button>30d</button><button>Custom</button>
+    </div>
+  </div>
+
+  <div class="filters net-tabs" id="netTabs" role="tablist">
+    <button class="selected" data-tab="netOverview"><i data-icon="globe"></i>Overview</button>
+    <button data-tab="netSecurity"><i data-icon="shield"></i>Security</button>
+  </div>
+
+  <div id="netOverview">
+  <section class="row cards">
+    <div class="card stat"><i data-icon="server"></i><div><span>Network Devices</span><strong id="netTotal">0</strong></div></div>
+    <div class="card stat"><i data-icon="check" class="resolved"></i><div><span>Healthy</span><strong id="netHealthy">0%</strong></div><canvas id="spark1"></canvas></div>
+    <div class="card stat"><i data-icon="alert" class="critical"></i><div><span>Issues</span><strong id="netIssues">0</strong></div><canvas id="spark2"></canvas></div>
+    <div class="card stat"><i data-icon="swap"></i><div><span>Total Bandwidth</span><strong><span id="netBandwidth">0</span> <em>Gbps</em></strong></div><canvas id="spark3"></canvas></div>
+  </section>
+
+  <section class="net-middle">
+    <div class="card" id="topologyCard">
+      <div class="title">
+        <h3>Network Topology</h3>
+        <div class="view-buttons">
+          <div class="filters" id="views"><button class="selected">Topology</button><button>Map</button><button>List</button></div>
+          <button class="btn" id="fullBtn" title="Full screen"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div id="topologyView"><svg id="topology" viewBox="0 0 960 380"></svg></div>
+      <div id="mapView" hidden></div>
+      <div id="listView" hidden><table class="mini-table" id="allDevices"></table></div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <div class="title"><h3>Network Performance</h3><a href="#">View Details</a></div>
+        <div class="legend"><span><span class="dot blue"></span>Inbound</span><span><span class="dot purple"></span>Outbound</span></div>
+        <div class="chart-box net-chart"><canvas id="traffic"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="title"><h3>Top Interfaces</h3><a href="#">View All</a></div>
+        <table class="mini-table" id="interfaces"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="net-bottom">
+    <div class="card"><div class="title"><h3>Network Devices</h3><a href="#">View All</a></div><table class="mini-table" id="devices"></table></div>
+    <div class="card"><div class="title"><h3>Network Alarms</h3><a href="alarms.html">View All</a></div><table class="mini-table" id="netAlarms"></table></div>
+    <div class="card">
+      <div class="title"><h3>Network Statistics</h3>
+        <div class="legend"><span><span class="dot blue"></span>Packets In</span><span><span class="dot purple"></span>Packets Out</span></div>
+      </div>
+      <div class="chart-box"><canvas id="packets"></canvas></div>
+    </div>
+  </section>
+  </div>
+
+  <div id="netSecurity" hidden>
+    <section class="card sec-summary">
+      <div><span>Security Score</span><strong id="secScore"></strong></div>
+      <div><span>Firewall</span><strong id="secFirewall"></strong></div>
+      <div><span>Attacks Blocked</span><strong id="secBlocked"></strong></div>
+      <div><span>Attacks Passed</span><strong id="secPassed"></strong></div>
+    </section>
+    <p class="sec-advice" id="secAdvice"></p>
+    <section class="sec-area">
+      <div class="card"><div class="title"><h3><i data-icon="alert"></i>Recent Security Events</h3></div><table class="mini-table" id="secEvents"></table></div>
+      <div class="card"><div class="title"><h3><i data-icon="lock"></i>Ports</h3></div><table class="mini-table" id="secPorts"></table><p class="note">Port khulna ya band karna C menu ke option 23 se.</p></div>
+    </section>
+  </div>
+</main>
+
+<script src="js/chart.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/livedata.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/alarmdata.js"></script>
+<script src="js/securitydata.js"></script>
+<script src="js/common.js"></script>
+<script src="js/netdata.js"></script>
+<script src="js/network.js"></script>
+<script src="js/security.js"></script>
+</body>
+</html>

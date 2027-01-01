@@ -1,3 +1,4 @@
 # build aur chalane se banne wali files
 *.exe
 backend/report.txt
+frontend/js/incidentdata.js
